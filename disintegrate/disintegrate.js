@@ -1,8 +1,8 @@
 class Disintegrate extends Scene {
   constructor() {
     super('disintegrate');
-    this.img = loadImage('disintegrate/annabelle.jpg');   // scenes built in preload()
-    this.song = loadSound('disintegrate/song.mp3');
+    this.img = loadImage('disintegrate/annabelle.jpg');
+    //this.song = loadSound('disintegrate/song.mp3');
   }
 
   setup() {
@@ -98,11 +98,12 @@ class Disintegrate extends Scene {
   }
 
   start() {
-    this.song.stop();
-    this.song.play();
+    //this.song.stop();
+    //this.song.play();
   }
 
   stop() {
-    this.song.stop();
+    //this.song.stop();
+    imageMode(CORNER);
   }
 }
