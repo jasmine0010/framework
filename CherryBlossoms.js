@@ -66,4 +66,10 @@ class CherryBlossoms extends Scene {
 		}
 		endShape(CLOSE);
 		}
+
+	start() {
+	}
+
+	stop() {
+	}
 }

@@ -79,14 +79,12 @@ class LalaLand extends Scene {
     }
 
     start() {
-        this.lalamic = new p5.AudioIn();
-        this.lalamic.start(() => {
-            this.lalafft.setInput(this.lalamic);
-            this.lalaanalyzer.setInput(this.lalamic);
+        this.lalaplayer = new p5.SoundFile("data/AnotherDayOfSun.mp3", () => {
+            this.lalaplayer.play();
         });
     }
 
     stop() {
-        this.lalamic.stop();
+        this.lalaplayer.stop();
     }
 }

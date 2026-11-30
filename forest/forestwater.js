@@ -62,6 +62,12 @@ build() {
             p.homeX - sp/2, p.homeY - sp/2, s, s);
     }
   }
+
+  start() {
+  }
+
+  stop() {
+  }
 }
 
 

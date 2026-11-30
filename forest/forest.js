@@ -44,5 +44,6 @@ class Forest extends Scene {
   }
 
   stop() {
+    imageMode(CORNER);
   }
 }
