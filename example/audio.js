@@ -1,10 +1,3 @@
-let player;
-let mic;
-let analyzer;
-let fft;
-
-let useMic = true;
-
 class AudioExample extends Scene {
     constructor() {
         super('AudioExample')
@@ -13,20 +6,6 @@ class AudioExample extends Scene {
     setup() {
         this.fft = new p5.FFT(0.8, 1024);
         this.analyzer = new p5.Amplitude();
-        
-        if (useMic) {
-            this.mic = new p5.AudioIn();
-            this.mic.start(() => {
-                this.fft.setInput(this.mic);
-                this.analyzer.setInput(this.mic);
-            });
-        } else {
-            this.player = new p5.SoundFile("data/Whiplash.mp3", () => {
-                this.player.play();
-                this.fft.setInput(this.player);
-                this.analyzer.setInput(this.player);
-            });
-        }
     }
 
     display() {
@@ -65,5 +44,17 @@ class AudioExample extends Scene {
         let diameter = map(amp, 0, 0.3, windowWidth * 0.104, windowWidth * 0.167);
         
         ellipse(windowWidth/2, windowHeight/2, diameter, diameter);
+    }
+
+    start() {
+        this.mic = new p5.AudioIn();
+        this.mic.start(() => {
+            this.fft.setInput(this.mic);
+            this.analyzer.setInput(this.mic);
+        });
+    }
+    
+    stop() {
+        this.mic.stop();
     }
 }

@@ -96,4 +96,10 @@ class DollyParton extends Scene {
         
         
     }
+
+    start() {
+    }
+
+    stop() {
+    }
 }

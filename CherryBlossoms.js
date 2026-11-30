@@ -57,4 +57,10 @@ class CherryBlossoms extends Scene {
     }
     pop()
   }
+
+  start() {
+  }
+
+  stop() {
+  }
 }

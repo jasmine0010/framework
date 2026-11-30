@@ -101,8 +101,7 @@ class Camera extends Scene {
                 this.prev[idx] = mag;
             }
         }
-        console.log(this.particles.length);
-
+        
         this.edges.updatePixels();
         blendMode(LIGHTEST);
 
@@ -129,5 +128,16 @@ class Camera extends Scene {
         } else if (key == 'r') {
             this.frozen = [];
         }
+    }
+
+    start() {
+        this.cam = createCapture(VIDEO);
+        this.cam.hide();
+    }
+
+    stop() {
+        if (!this.cam) return;
+        this.cam.remove();
+        this.cam = null;
     }
 }

@@ -6,4 +6,10 @@ class BlackScreen extends Scene {
     display() {
         background(0);
     }
+    
+    start() {
+    }
+
+    stop() {
+    }
 }

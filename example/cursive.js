@@ -15,4 +15,10 @@ class Cursive extends Scene {
         fill(255);
         text('Hello', windowWidth/2, windowHeight/2);
     }
+
+    start() {
+    }
+
+    stop() {
+    }
 }
