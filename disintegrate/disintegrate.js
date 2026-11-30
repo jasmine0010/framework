@@ -2,7 +2,7 @@ class Disintegrate extends Scene {
   constructor() {
     super('disintegrate');
     this.img = loadImage('disintegrate/annabelle.jpg');
-    //this.song = loadSound('disintegrate/song.mp3');
+    this.song = loadSound('disintegrate/song.mp3');
   }
 
   setup() {
@@ -50,10 +50,12 @@ class Disintegrate extends Scene {
 
     this.next = 0;
     this.frags = [];
+
+    this.initTime = millis();
   }
 
   update() {
-    const cur = map(this.song.currentTime(), 0, this.song.duration() * 0.98, 0, 1);
+    const cur = map((millis() - this.initTime) * 0.001, 0, this.song.duration() * 0.98, 0, 1);
 
     while (this.next < this.tiles.length && this.tiles[this.next].t < cur) {
       const x = this.tiles[this.next].x, y = this.tiles[this.next].y;
