@@ -22,13 +22,7 @@ class Galaxies extends Scene {
     reset() {
     }
 
-    make() {
-    }
-
     display() {
-    }
-
-    compute() {
     }
 
     step(dt) {

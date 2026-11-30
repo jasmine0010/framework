@@ -10,7 +10,6 @@ function preload() {
 
 function setup() {
     createCanvas(windowWidth, windowHeight);
-
     for (let scene of scenes) {
         scene.setup();
     }
