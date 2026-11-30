@@ -21,6 +21,16 @@ class LalaLand extends Scene {
         this.lalaanalyzer = new p5.Amplitude();
     }
 
+    keyPressed() {
+        if (key == 'm') {
+                if (this.lalaplayer.isPlaying()) {
+                    this.lalaplayer.pause();
+                } else {
+                    this.lalaplayer.play();
+                }
+        }
+    }
+
     display() {
         background(255);
         image(this.land, 0, -500);
@@ -43,7 +53,7 @@ class LalaLand extends Scene {
         fill(255, 211, 51);
 
         let sunRadius = map(amp, 0, 0.1, 200, 250);
-        let rayRadius = map(amp, 0, 0.1, 250, 500);
+        let rayRadius = map(amp, 0, 0.1, 250, 400);
 
         drawingContext.save();
         drawingContext.filter = 'blur(30px)';
