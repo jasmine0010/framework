@@ -33,13 +33,13 @@ class LalaLand extends Scene {
 
     display() {
         background(255);
-        image(this.land, 0, -500);
+        image(this.land, 0, -windowHeight/2);
 
         const amp = this.lalaanalyzer.getLevel();
 
         this.drawSun(amp);
 
-        image(this.foreground, 0, -500);
+        image(this.foreground, 0, -windowHeight/2);
 
         this.land.resize(windowWidth, windowHeight*2);
         this.foreground.resize(windowWidth, windowHeight*2);
