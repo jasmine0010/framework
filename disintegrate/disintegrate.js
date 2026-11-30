@@ -2,7 +2,7 @@ class Disintegrate extends Scene {
   constructor() {
     super('disintegrate');
     this.img = loadImage('disintegrate/annabelle.jpg');
-    //this.song = loadSound('disintegrate/song.mp3');
+    this.song = loadSound('disintegrate/song.mp3');
   }
 
   setup() {
