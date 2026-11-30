@@ -8,7 +8,6 @@ let circlefft;
 let lastBoomTime;
 
 
-
 class Circles extends Scene{
     constructor(){
         super('Circles');
@@ -32,6 +31,7 @@ class Circles extends Scene{
 
         const amp = this.circleanalyzer.getLevel();
 
+
        if (millis() - this.lastBoomTime >= 500) {
             this.drawBooms(amp);
             this.lastBoomTime = millis();
@@ -47,7 +47,7 @@ class Circles extends Scene{
     }
 
     drawBooms(amp){
-        let amount = map(amp, 0, 0.1, 0, 10);
+        let amount = map(amp, 0, 0.07, 0, 4);
         for(let i = 0; i < amount; i++){
             booms.push(new Booms(createVector(random(width), random(height)), random(80,200)));
         }
@@ -59,6 +59,18 @@ class Circles extends Scene{
     //     noStroke();
     //     rect(width/2 - 50, height - barHeight, 100, barHeight);
     // }
+
+    start() {
+        this.circlemic = new p5.AudioIn();
+        this.circlemic.start(() => {
+            this.circlefft.setInput(this.circlemic);
+            this.circleanalyzer.setInput(this.circlemic);
+        });
+    }
+
+    stop() {
+        this.circlemic.stop();
+    }
 }
 
 class Booms{
@@ -98,15 +110,5 @@ class Booms{
         
     }
 
-    start() {
-        this.circlemic = new p5.AudioIn();
-        this.circlemic.start(() => {
-            this.circlefft.setInput(this.circlemic);
-            this.circleanalyzer.setInput(this.circlemic);
-        });
-    }
-
-    stop() {
-        this.circlemic.stop();
-    }
+    
 }

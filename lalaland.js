@@ -21,15 +21,6 @@ class LalaLand extends Scene {
         this.lalaanalyzer = new p5.Amplitude();
     }
 
-    keyPressed() {
-        if (key == 'm') {
-                if (this.lalaplayer.isPlaying()) {
-                    this.lalaplayer.pause();
-                } else {
-                    this.lalaplayer.play();
-                }
-        }
-    }
 
     display() {
         background(255);
