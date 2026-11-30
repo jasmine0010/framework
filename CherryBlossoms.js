@@ -2,59 +2,68 @@ class CherryBlossoms extends Scene {
 
   constructor() {
     super('Cherry Blossoms')
+    this.treeImg = loadImage("cherryblossom.png");
+    this.petals = [];
   }
 
   setup() {
+	  this.petals=[];
+	  this.treeImg.resize(0, height);
   }
 
   display() {
-	  colorMode(RGB)
-    angleMode(DEGREES)
-    randomSeed(1)   // same random tree every frame, so it doesn't flicker
-    background(0)
+	colorMode(RGB);
+    angleMode(DEGREES);
+    background(0);
+    
+    image(this.treeImg, (width - this.treeImg.width) / 2, 30);
+    
+    fill(200, 140, 175, 200);
+    noStroke();
+    for (let p of this.petals) {
+      push();
+      translate(p.x, p.y);
+      rotate(p.angle);
+      scale(p.size);
+      this.flower();
+      pop();
+    }
 
-    push()
-    translate(width / 2, height / 2 + 200)
-    this.branch(100)
-    pop()
+	
   }
 
   update() {
+	  
+	  if (random()< 0.15){
+		  this.petals.push({
+		  x: width/2 + random(-0.3, 0.3) * this.treeImg.width,
+		  y: random(0.25, 0.6) * height,
+		  speed: random(0.3,0.8),
+		  size: random(0.4, 0.7),
+		  angle: random(360),
+	  });
+  }
+	  
+	  for (let p of this.petals){
+		  p.y+=p.speed;
+		  p.x += sin(p.y * 2) * 0.5 + 0.2;
+		  p.angle += 2;
+	  }
+	  
+	  this.petals = this.petals.filter(p => p.y < height);
   }
 
-  branch(len) {
-    push()
-    if (len > 10) {
-      strokeWeight(map(len, 10, 100, 1, 15))
-      stroke(70, 40, 20)
-      line(0, 0, 0, -len)
-      translate(0, -len)
-      rotate(random(-20, -30))
-      this.branch(len * random(0.7, 0.9))
-      rotate(random(50, 60))
-      this.branch(len * random(0.7, 0.9))
-    } else {
-      var r = 220 + random(-20, 20)
-      var g = 120 + random(-20, 20)
-      var b = 170 + random(-20, 20)
-      fill(r, g, b, 150)
-      noStroke()
 
-      beginShape()
-      for (var i = 45; i < 135; i++) {
-        var rad = 15
-        var x = rad * cos(i)
-        var y = rad * sin(i)
-        vertex(x, y)
-      }
-      for (var i = 135; i > 40; i--) {
-        var rad = 15
-        var x = rad * cos(i)
-        var y = rad * sin(-i) + 20
-        vertex(x, y)
-      }
-      endShape(CLOSE)
-    }
-    pop()
-  }
+
+	flower(){
+		beginShape();
+		
+		for (var i = 45; i < 135; i++) {
+			vertex(15 * cos(i), 15 * sin(i));
+		}
+		for (var i = 135; i > 40; i--) {
+			vertex(15 * cos(i), 15 * sin(-i) + 20);
+		}
+		endShape(CLOSE);
+		}
 }
