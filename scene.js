@@ -4,6 +4,9 @@ class Scene {
     }
 
     setup() {}
+    preload() {}
+    start() {}
+    stop() {}
     update() {}
     display() {}
     keyPressed() {}

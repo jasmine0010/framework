@@ -22,4 +22,10 @@ class Fluids extends Scene {
     
     keyPressed() {
     }
+
+    start() {
+    }
+
+    stop() {
+    }
 }

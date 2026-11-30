@@ -7,8 +7,6 @@ let circleanalyzer;
 let circlefft;
 let lastBoomTime;
 
-let circleuseMic = true;
-
 
 
 class Circles extends Scene{
@@ -16,26 +14,11 @@ class Circles extends Scene{
         super('Circles');
     }
 
-    setup() {6
+    setup() {
         this.lastBoomTime = millis();
-        createCanvas(windowWidth, windowHeight);
 
         this.circlefft = new p5.FFT(0.8, 1024);
         this.circleanalyzer = new p5.Amplitude();
-        
-        if (circleuseMic) {
-            this.circlemic = new p5.AudioIn();
-            this.circlemic.start(() => {
-                this.circlefft.setInput(this.circlemic);
-                this.circleanalyzer.setInput(this.circlemic);
-            });
-        } else {
-            this.player = new p5.SoundFile("data/Whiplash.mp3", () => {
-                this.player.play();
-                this.fft.setInput(this.player);
-                this.analyzer.setInput(this.player);
-            });
-        }
     }
 
     mouseClicked(){
@@ -113,5 +96,17 @@ class Booms{
         
         return false;
         
+    }
+
+    start() {
+        this.circlemic = new p5.AudioIn();
+        this.circlemic.start(() => {
+            this.circlefft.setInput(this.circlemic);
+            this.circleanalyzer.setInput(this.circlemic);
+        });
+    }
+
+    stop() {
+        this.circlemic.stop();
     }
 }

@@ -6,4 +6,10 @@ class WhiteScreen extends Scene {
     display() {
         background(255);
     }
+
+    start() {
+    }
+
+    stop() {
+    }
 }

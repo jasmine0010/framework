@@ -49,6 +49,12 @@ display() {
     if (this.showing) {
       image(this.video, 0, 0, width, height);
     }
-  } 
+  }
+
+  start() {
+  }
+
+  stop() {
+  }
 
 }

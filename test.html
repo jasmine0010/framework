@@ -1,0 +1,23 @@
+<!doctype html><html><body style="margin:0;background:#000">
+<script src="https://cdn.jsdelivr.net/npm/p5@1.11.1/lib/p5.min.js"></script>
+<script>class Scene{constructor(n){this.name=n}setup(){}update(){}display(){}keyPressed(){}mouseClicked(){}}</script>
+<script src="disintegrate.js"></script>
+<script>
+// Stand-in "portrait": dark-gray backdrop, side-lit head and shoulders.
+let scene;
+function setup() {
+  createCanvas(windowWidth, windowHeight);
+  const g = createGraphics(800, 1000); g.pixelDensity(1); g.background(38); g.noStroke();
+  for (let i = 0; i < 60; i++) {          // light from the left: brighter toward the left edge
+    const k = i / 60;
+    g.fill(lerp(70, 200, k), lerp(80, 205, k), lerp(95, 215, k));
+    g.ellipse(400 - k * 40, 820, 560 - k * 300, 560 - k * 200);   // shoulders/torso
+    g.ellipse(400 - k * 25, 360, 300 - k * 160, 380 - k * 200);   // head
+  }
+  g.rect(330, 500, 140, 160);
+  scene = new Disintegrate(g); scene.DURATION = 40000;
+  scene.setup();
+}
+function draw() { scene.update(); scene.display(); }
+function keyPressed() { scene.keyPressed(); }
+</script></body></html>

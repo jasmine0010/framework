@@ -3,8 +3,6 @@ let lalamic;
 let lalaanalyzer;
 let lalafft;
 
-let lalauseMic = true;
-
 let land;
 let foreground;
 
@@ -19,18 +17,8 @@ class LalaLand extends Scene {
         this.land = loadImage("backgroundLaLaLand.png");
         this.foreground = loadImage("foregroundLaLaLand.png");
 
-        createCanvas(windowWidth, windowHeight);
-
         this.lalafft = new p5.FFT(0.8, 1024);
         this.lalaanalyzer = new p5.Amplitude();
-        
-        if (lalauseMic) {
-            this.lalamic = new p5.AudioIn();
-            this.lalamic.start(() => {
-                this.lalafft.setInput(this.lalamic);
-                this.lalaanalyzer.setInput(this.lalamic);
-            });
-        }
     }
 
     display() {
@@ -80,4 +68,15 @@ class LalaLand extends Scene {
 
     }
 
+    start() {
+        this.lalamic = new p5.AudioIn();
+        this.lalamic.start(() => {
+            this.lalafft.setInput(this.lalamic);
+            this.lalaanalyzer.setInput(this.lalamic);
+        });
+    }
+
+    stop() {
+        this.lalamic.stop();
+    }
 }
