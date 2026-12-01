@@ -2,7 +2,7 @@
 
 Projections?
 
-Alexis K  Logical Ensemble (projections - #3 sun)
+Alexis K  Logical Ensemble (projections - #8 circles)
 
 Alexis K Solo
 
@@ -14,7 +14,7 @@ Amira Announcement (Maya change)
 
 SAVA 
 
-Catherine & Alice Duet (projections #8 circles)
+Catherine & Alice Duet (projections #3 hollywood)
 
 Ms. Lisa's Dance
 
