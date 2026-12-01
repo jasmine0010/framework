@@ -1,4 +1,33 @@
-**PERFORMANCE ORDER**
+## ASM
+
+Projections?
+
+Alexis K  Logical Ensemble (projections - #3 sun)
+
+Alexis K Solo
+
+Tatiana H Solo
+
+Maya P Solo
+
+Amira Announcement (Maya change)
+
+SAVA 
+
+Catherine & Alice Duet (projections #8 circles)
+
+Ms. Lisa's Dance
+
+Daisy Y Solo
+
+Ms. Kenya's Dance
+
+Bow
+
+Amira Announcements
+
+
+## **PERFORMANCE ORDER**
 
 **Projection Design** throughout the performance by Dr. Kessner’s Computer Science Students  
 **Pre-Show Projections**: 
