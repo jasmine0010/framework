@@ -48,7 +48,7 @@
 
 9. **Petite Étoile (Little Star)**  
 
-10 **Bookish**  
+10. **Bookish**  
 
 11. **She Used to Be Mine**  
 
