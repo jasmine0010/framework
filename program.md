@@ -71,6 +71,7 @@
 **Intermission Projections:**  Jasmine Wu?
 
 19. **The Descent**  - [projections #6 - jellyfish]
+    - jellyfish appear when dancers move off stage
 
 20. **Found Home**  
 
