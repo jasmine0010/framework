@@ -50,8 +50,6 @@ class Disintegrate extends Scene {
 
     this.next = 0;
     this.frags = [];
-
-    this.initTime = millis();
   }
 
   update() {
@@ -102,6 +100,7 @@ class Disintegrate extends Scene {
   start() {
     //this.song.stop();
     //this.song.play();
+    this.initTime = millis();
   }
 
   stop() {
