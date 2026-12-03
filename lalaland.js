@@ -5,6 +5,8 @@ let lalafft;
 
 let land;
 let foreground;
+let p22;
+
 
 
 class LalaLand extends Scene {
@@ -16,6 +18,7 @@ class LalaLand extends Scene {
     setup() {
         this.land = loadImage("backgroundLaLaLand.png");
         this.foreground = loadImage("foregroundLaLaLand.png");
+        this.p22 = loadImage("p22lion.png");
 
         this.lalafft = new p5.FFT(0.8, 1024);
         this.lalaanalyzer = new p5.Amplitude();
@@ -27,10 +30,12 @@ class LalaLand extends Scene {
         image(this.land, 0, -windowHeight/2);
 
         const amp = this.lalaanalyzer.getLevel();
+        let p22Height = windowHeight/2.6 - map(amp, 0, 0.1, 0, windowHeight/100);
 
         this.drawSun(amp);
 
         image(this.foreground, 0, -windowHeight/2);
+        image(this.p22, windowWidth/1.5, p22Height, windowWidth/8, windowHeight/5.5);
 
         this.land.resize(windowWidth, windowHeight*2);
         this.foreground.resize(windowWidth, windowHeight*2);
@@ -44,7 +49,7 @@ class LalaLand extends Scene {
         fill(255, 211, 51);
 
         let sunRadius = map(amp, 0, 0.1, 200, 250);
-        let rayRadius = map(amp, 0, 0.1, 250, 400);
+        let rayRadius = map(amp, 0, 0.1, 250, 300);
 
         drawingContext.save();
         drawingContext.filter = 'blur(30px)';
@@ -55,7 +60,7 @@ class LalaLand extends Scene {
         stroke(255, 211, 51);
         strokeWeight(4);
 
-        for (let i = 0; i < 12; i++) {
+        for(let i = 0; i < 12; i++){
             let angle = map(i, 0, 12, 0, TWO_PI);
             let x1 = windowWidth/2 + cos(angle) * sunRadius/2;
             let y1 = windowHeight/2 + sin(angle) * sunRadius/2;
@@ -63,9 +68,6 @@ class LalaLand extends Scene {
             let y2 = windowHeight/2 + sin(angle) * rayRadius;
             line(x1, y1, x2, y2);
         }
-        noStroke();
-        
-        
 
     }
 
