@@ -116,7 +116,7 @@ class Disintegrate extends Scene {
   }
 
   keyPressed() {
-    if (key === 'a') {
+    if (key === ' ') {
       if (this.running) {
         this.reset();
       } else {
