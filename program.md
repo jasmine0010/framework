@@ -32,7 +32,7 @@
 1. **Diva**  
 
 2. **A Tribute to Dolly Parton** - [projections #2 - Terin city]
-    - cues for Dolly?
+    - 2:23: start Dollys
 
 3. **Glamour**  
 
