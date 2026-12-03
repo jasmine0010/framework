@@ -1,32 +1,3 @@
-## ASM
-
-- Projections?
-
-- Alexis K  Logical Ensemble (projections - #8 circles)
-
-- Alexis K Solo
-
-- Tatiana H Solo
-
-- Maya P Solo
-
-- Amira Announcement (Maya change)
-
-- SAVA 
-
-- Catherine & Alice Duet (projections #3 hollywood)
-
-- Ms. Lisa's Dance
-
-- Daisy Y Solo
-
-- Ms. Kenya's Dance
-
-- Bow
-
-- Amira Announcements
-
-
 ## PERFORMANCE ORDER
 
 1. **Diva**  
@@ -98,4 +69,33 @@
 31. **Bounce**  
 
 32. **The Coda**  
+
+
+## ASM
+
+- Projections?
+
+- Alexis K  Logical Ensemble (projections - #8 circles)
+
+- Alexis K Solo
+
+- Tatiana H Solo
+
+- Maya P Solo
+
+- Amira Announcement (Maya change)
+
+- SAVA 
+
+- Catherine & Alice Duet (projections #3 hollywood)
+
+- Ms. Lisa's Dance
+
+- Daisy Y Solo
+
+- Ms. Kenya's Dance
+
+- Bow
+
+- Amira Announcements
 
