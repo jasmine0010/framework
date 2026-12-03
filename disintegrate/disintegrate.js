@@ -52,8 +52,17 @@ class Disintegrate extends Scene {
     this.frags = [];
   }
 
+  reset() {
+    this.pic.image(this.img, 0, 0);
+    this.next = 0;
+    this.frags = [];
+    this.running = false;
+  }
+
   update() {
-    const cur = map((millis() - this.initTime) * 0.001, 0, this.song.duration() * 0.98, 0, 1);
+    if (!this.running) return;
+
+    const cur = map((millis() - this.initTime) * 0.001, 0, 243 * 0.98, 0, 1);
 
     while (this.next < this.tiles.length && this.tiles[this.next].t < cur) {
       const x = this.tiles[this.next].x, y = this.tiles[this.next].y;
@@ -98,13 +107,22 @@ class Disintegrate extends Scene {
   }
 
   start() {
-    //this.song.stop();
-    //this.song.play();
-    this.initTime = millis();
+    this.reset();
   }
 
   stop() {
-    //this.song.stop();
+    this.reset();
     imageMode(CORNER);
+  }
+
+  keyPressed() {
+    if (key === 'a') {
+      if (this.running) {
+        this.reset();
+      } else {
+        this.running = true;
+        this.initTime = millis();
+      }
+    }
   }
 }
